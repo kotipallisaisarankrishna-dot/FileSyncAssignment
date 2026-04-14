@@ -1,0 +1,73 @@
+<Window x:Class="FileSync.App.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="FileSync (WPF)"
+        Height="640"
+        Width="980"
+        AllowDrop="True"
+        Drop="Window_OnDrop"
+        DragOver="Window_OnDragOver">
+    <DockPanel Margin="12">
+        <Border DockPanel.Dock="Top" Padding="10" Background="#F3F4F6" CornerRadius="6" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="API base URL" FontWeight="SemiBold" />
+                <TextBox Text="{Binding ApiBaseUrl, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,8" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Sync root path (CFAPI)" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SyncRootPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Hydration staging path" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding StagingPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel Margin="0,10,0,0" ItemHeight="32" ItemWidth="Auto">
+                    <Button Content="Refresh list" Margin="0,0,8,8" Padding="12,4" Click="Refresh_OnClick" />
+                    <Button Content="Upload files…" Margin="0,0,8,8" Padding="12,4" Click="PickFiles_OnClick" />
+                    <Button Content="Stage hydration (selected)" Margin="0,0,8,8" Padding="12,4" Click="Stage_OnClick" />
+                    <Button Content="Download (selected)" Margin="0,0,8,8" Padding="12,4" Click="Download_OnClick" />
+                    <Button Content="Register sync root" Margin="0,0,8,8" Padding="12,4" Click="RegisterRoot_OnClick" />
+                    <Button Content="Set staging" Margin="0,0,8,8" Padding="12,4" Click="SetStaging_OnClick" />
+                    <Button Content="Create placeholder (selected)" Margin="0,0,8,8" Padding="12,4" Click="Placeholder_OnClick" />
+                    <CheckBox Content="Auto-refresh every 5s" Margin="12,6,0,0" VerticalAlignment="Center"
+                              IsChecked="{Binding AutoRefreshEnabled, Mode=TwoWay}" />
+                </WrapPanel>
+
+                <TextBlock Text="Tip: you can also drag-and-drop files onto this window to upload." Margin="0,6,0,0" Foreground="#374151" />
+            </StackPanel>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="{Binding Status}" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <DataGrid ItemsSource="{Binding Files}"
+                  SelectedItem="{Binding SelectedFile}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*" />
+                <DataGridTextColumn Header="Size" Binding="{Binding SizeBytes}" Width="*" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                <DataGridTextColumn Header="Updated (UTC)" Binding="{Binding UpdatedUtc}" Width="2*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

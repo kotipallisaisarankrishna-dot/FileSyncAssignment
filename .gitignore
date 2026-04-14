@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+*.suo
+*.VC.db*
+*.db
+*.db-shm
+*.db-wal
+.vs/
+**/x64/
+**/x86/
